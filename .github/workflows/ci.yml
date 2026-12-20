@@ -41,11 +41,14 @@ jobs:
       - name: Verify Kubernetes connection
         shell: powershell -ExecutionPolicy Bypass {0}
         run: |
-          kubectl config current-context
-          kubectl get nodes
+          $kubectl = "C:\Users\dell\AppData\Local\Programs\DockerDesktop\resources\bin\kubectl.exe"
+          & $kubectl config current-context
+          & $kubectl get nodes
 
       - name: Deploy Wisecow to Kubernetes
         shell: powershell -ExecutionPolicy Bypass {0}
         run: |
-          kubectl set image deployment/wisecow wisecow=subhadeeplet/wisecow:latest
-          kubectl rollout status deployment/wisecow --timeout=180s
+          $kubectl = "C:\Users\dell\AppData\Local\Programs\DockerDesktop\resources\bin\kubectl.exe"
+          & $kubectl set image deployment/wisecow wisecow=subhadeeplet/wisecow:latest
+          & $kubectl rollout restart deployment/wisecow
+          & $kubectl rollout status deployment/wisecow --timeout=180s
