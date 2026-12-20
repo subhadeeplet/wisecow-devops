@@ -1,4 +1,4 @@
-name: Wisecow CI - Docker Build and Push
+name: Wisecow CI-CD Pipeline
 
 on:
   push:
@@ -29,3 +29,23 @@ jobs:
           context: .
           push: true
           tags: subhadeeplet/wisecow:latest
+
+  deploy-to-kubernetes:
+    needs: build-and-push
+    runs-on: [self-hosted, windows, x64]
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Verify Kubernetes connection
+        shell: powershell
+        run: |
+          kubectl config current-context
+          kubectl get nodes
+
+      - name: Deploy Wisecow to Kubernetes
+        shell: powershell
+        run: |
+          kubectl set image deployment/wisecow wisecow=subhadeeplet/wisecow:latest
+          kubectl rollout status deployment/wisecow --timeout=180s
