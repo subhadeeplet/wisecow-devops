@@ -1,28 +1,59 @@
-# Cow wisdom web server
+## DevOps Deployment and Automation
 
-## Prerequisites
+This project demonstrates containerization, Kubernetes deployment, CI/CD automation, and TLS configuration for the Wisecow application.
 
-```
-sudo apt install fortune-mod cowsay -y
-```
+### Technology Stack
+- Bash
+- Docker
+- Docker Hub
+- Kubernetes
+- GitHub Actions
+- NGINX Ingress Controller
+- TLS/HTTPS
 
-## How to use?
+### Docker
+The application is containerized using a Dockerfile based on Debian Slim.
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
+The container installs the required dependencies:
+- Bash
+- Fortune
+- Cowsay
+- Netcat
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+The Docker image is published to Docker Hub.
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+### Kubernetes Deployment
+The application is deployed to Kubernetes using:
+- Deployment with 2 replicas
+- NodePort Service
+- NGINX Ingress Controller
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
+### CI/CD Pipeline
+GitHub Actions automates the following workflow:
 
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+1. Checkout source code
+2. Build Docker image
+3. Push image to Docker Hub
+4. Deploy updated image to Kubernetes
+5. Verify Kubernetes rollout
+
+A self-hosted GitHub Actions runner connects the GitHub workflow to the local Docker Desktop Kubernetes cluster.
+
+### TLS Configuration
+NGINX Ingress Controller is configured to provide HTTPS access to Wisecow.
+
+A self-signed TLS certificate is stored in a Kubernetes TLS Secret.
+
+Local application URL:
+
+https://wisecow.local
+
+Note: The self-signed certificate is suitable for local testing and demonstration. Browsers may display a certificate warning.
+
+### Project Scripts
+The project also includes automation scripts for:
+- Linux system health monitoring
+- Application HTTP health checking
+
+### Environment
+The Kubernetes deployment runs locally using Docker Desktop Kubernetes. The cluster must be running for the local application and CD deployment to be available.
