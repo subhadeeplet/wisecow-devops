@@ -39,13 +39,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Verify Kubernetes connection
-        shell: powershell
+        shell: powershell -ExecutionPolicy Bypass {0}
         run: |
           kubectl config current-context
           kubectl get nodes
 
       - name: Deploy Wisecow to Kubernetes
-        shell: powershell
+        shell: powershell -ExecutionPolicy Bypass {0}
         run: |
           kubectl set image deployment/wisecow wisecow=subhadeeplet/wisecow:latest
           kubectl rollout status deployment/wisecow --timeout=180s
